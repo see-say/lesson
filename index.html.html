@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎒✨ حقيبة الاحتياط التفاعلية | مدرسة الابتكار</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { 
+            font-family: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 🌈 خلفية متدرجة متحركة بألوان طفولية */
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a18cd1, #fad0c4, #ffd1ff, #c1dfc4, #b5fffc, #c2e9fb, #e0c3fc, #f6d365, #fda085);
+            background-size: 600% 600%;
+            animation: gradientFlow 30s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 🎈 فقاعات عائمة في الخلفية */
+        .bubble-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.3));
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.5), 0 0 10px rgba(255,200,100,0.3);
+            animation: bubbleFloat linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes bubbleFloat {
+            0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* 🎀 إيموجي عائم متحرك */
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: emojiFloat 15s linear infinite;
+            opacity: 0.7;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            z-index: 1;
+        }
+        @keyframes emojiFloat {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.8); }
+            25% { transform: translateY(75vh) rotate(90deg) scale(1); }
+            50% { transform: translateY(40vh) rotate(180deg) scale(1.1); }
+            75% { transform: translateY(15vh) rotate(270deg) scale(1); }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(0.8); opacity: 0; }
+        }
+
+        /* ✨ تأثير الوميض للنجوم */
+        .star-twinkle {
+            animation: twinkle 2s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.3); filter: drop-shadow(0 0 8px gold); }
+        }
+
+        /* 🎪 عنوان متحرك مع تأثيرات */
+        .bounce-emoji {
+            animation: bounceHappy 1.5s ease-in-out infinite;
+            display: inline-block;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        @keyframes bounceHappy {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            25% { transform: translateY(-15px) rotate(5deg); }
+            50% { transform: translateY(-8px) rotate(-3deg); }
+            75% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        .title-glow {
+            color: #8B0000;
+            text-shadow: 
+                0 0 10px rgba(255,255,255,0.9),
+                0 0 20px rgba(255,215,0,0.7),
+                0 0 35px rgba(255,100,100,0.5);
+            animation: titlePulse 3s ease-in-out infinite;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.5);
+        }
+        @keyframes titlePulse {
+            0%, 100% { 
+                text-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 20px rgba(255,215,0,0.7); 
+            }
+            50% { 
+                text-shadow: 0 0 15px rgba(255,255,255,1), 0 0 30px rgba(255,215,0,0.9), 0 0 50px rgba(255,100,100,0.7); 
+            }
+        }
+
+        /* 🔐 صفحة تسجيل الدخول */
+        #loginOverlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,154,158,0.95), rgba(254,207,239,0.95), rgba(161,140,209,0.95));
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: loginFadeIn 0.8s ease-out;
+        }
+        @keyframes loginFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .login-card {
+            background: linear-gradient(145deg, #fff9e6, #ffecb3);
+            border: 6px double #d4af37;
+            border-radius: 32px;
+            padding: 35px 30px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            animation: cardPop 0.6s ease-out;
+        }
+        @keyframes cardPop {
+            0% { transform: scale(0.9) translateY(30px); opacity: 0; }
+            70% { transform: scale(1.02); }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            animation: certificateShine 4s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes certificateShine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #8B0000;
+            margin: 10px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .login-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .login-teacher {
+            background: rgba(255,255,255,0.8);
+            border-radius: 16px;
+            padding: 12px 20px;
+            margin-top: 15px;
+            border: 2px solid #ffc107;
+            font-weight: 600;
+            color: #5d4037;
+        }
+
+        .login-form .input-group {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .login-form label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #5d4037;
+            font-size: 1.1rem;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 3px solid #ffc107;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #ff9800;
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.2);
+            transform: scale(1.02);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff9800;
+            font-size: 1.3rem;
+            z-index: 10;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, #ff9800, #ffc107, #ffeb3b);
+            border: none;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #5d4037;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-error {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin: 15px 0;
+            color: #c62828;
+            font-weight: 600;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed #ffc107;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .login-emojis {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+            font-size: 1.8rem;
+        }
+
+        .login-emojis span {
+            animation: bounceHappy 1.5s ease-in-out infinite;
+        }
+        .login-emojis span:nth-child(2) { animation-delay: -0.5s; }
+        .login-emojis span:nth-child(3) { animation-delay: -1s; }
+
+        /* 🎯 أزرار التنقل مع تأثيرات */
+        .nav-tab {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            z-index: 10;
+        }
+        .nav-tab.active {
+            animation: tabPulse 2s infinite;
+        }
+        @keyframes tabPulse {
+            0%, 100% { box-shadow: 0 12px 25px rgba(0,0,0,0.25); }
+            50% { box-shadow: 0 15px 35px rgba(255,165,0,0.5); }
+        }
+
+        /* 🎮 بطاقات الألعاب مع تأثيرات تفاعلية */
+        .game-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .game-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .game-card:hover::after {
+            opacity: 1;
+        }
+
+        /* ❓ خيارات الأسئلة مع تأثيرات */
+        .quiz-option, .proverb-option {
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .quiz-option::before, .proverb-option::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: currentColor;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .quiz-option:hover, .proverb-option:hover {
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .quiz-option:hover::before, .proverb-option:hover::before {
+            opacity: 1;
+        }
+        .quiz-option.correct, .proverb-option.correct {
+            background: linear-gradient(135deg, #66bb6a, #43a047) !important;
+            color: white !important;
+            border-color: #2e7d32 !important;
+            animation: correctBounce 0.5s ease;
+        }
+        .quiz-option.wrong, .proverb-option.wrong {
+            background: linear-gradient(135deg, #ef5350, #e53935) !important;
+            color: white !important;
+            border-color: #c62828 !important;
+            animation: shakeWrong 0.5s ease;
+        }
+        @keyframes correctBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        /* ✅❌ أزرار صح وخطأ */
+        .tf-btn {
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .tf-btn:active {
+            transform: scale(0.95);
+        }
+        .tf-btn.true-btn:hover {
+            box-shadow: 0 0 0 4px rgba(102, 187, 106, 0.4), 0 8px 20px rgba(0,0,0,0.2);
+            transform: translateY(-3px);
+        }
+        .tf-btn.false-btn:hover {
+            box-shadow: 0 0 0 4px rgba(239, 83, 80, 0.4), 0 8px 20px rgba(0,0,0,0.2);
+            transform: translateY(-3px);
+        }
+
+        /* 🌀 المتاهة - تصميم محسّن */
+        .maze-container {
+            background: linear-gradient(145deg, #fff9e6, #ffecb3);
+            border-radius: 32px;
+            padding: 20px;
+            box-shadow: 
+                inset 0 0 0 4px #ffb74d,
+                0 10px 30px rgba(0,0,0,0.15);
+            display: inline-block;
+        }
+        .maze-grid {
+            display: grid;
+            gap: 3px;
+            background: #f5e6d3;
+            padding: 12px;
+            border-radius: 24px;
+            box-shadow: inset 0 0 0 3px #ffcc80;
+        }
+        .maze-cell {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: all 0.15s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .maze-cell::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .maze-cell:hover::before {
+            opacity: 1;
+        }
+        .maze-cell.wall { 
+            background: linear-gradient(145deg, #8d6e63, #6d4c41); 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            cursor: not-allowed;
+        }
+        .maze-cell.path { 
+            background: linear-gradient(145deg, #fff9e6, #ffecb3);
+            cursor: pointer;
+        }
+        .maze-cell.start { 
+            background: linear-gradient(145deg, #66bb6a, #43a047); 
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 0 3px rgba(102, 187, 106, 0.5);
+        }
+        .maze-cell.end { 
+            background: linear-gradient(145deg, #ff8a65, #e64a19); 
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.5);
+            animation: endPulse 2s infinite;
+        }
+        @keyframes endPulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.5); }
+            50% { box-shadow: 0 0 0 6px rgba(255, 138, 101, 0.2); }
+        }
+        .maze-cell.player { 
+            background: linear-gradient(145deg, #42a5f5, #1976d2); 
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 0 3px white, 0 0 15px rgba(66, 165, 245, 0.6);
+            animation: playerBounce 1s ease-in-out infinite;
+            z-index: 10;
+        }
+        @keyframes playerBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .maze-cell.visited {
+            background: linear-gradient(145deg, #a5d6a7, #81c784);
+            animation: visitedFade 0.5s ease;
+        }
+        @keyframes visitedFade {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        /* 🎮 أزرار التحكم بالمتاهة */
+        .maze-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(145deg, #42a5f5, #1976d2);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .maze-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .maze-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(25, 118, 210, 0.6);
+        }
+        .maze-btn:hover::after {
+            opacity: 1;
+        }
+        .maze-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 🧩 لغز البازل المنزلق */
+        .puzzle-container {
+            background: linear-gradient(145deg, #fff3e0, #ffe0b2);
+            border-radius: 32px;
+            padding: 20px;
+            box-shadow: 
+                inset 0 0 0 4px #ffcc80,
+                0 10px 30px rgba(0,0,0,0.15);
+            display: inline-block;
+        }
+        .puzzle-grid {
+            display: grid;
+            gap: 4px;
+            background: #f5e6d3;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: inset 0 0 0 3px #ffb74d;
+        }
+        .puzzle-tile {
+            width: 80px;
+            height: 80px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #ffcc80, #ffb74d);
+            border: 3px solid #ff9800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            user-select: none;
+        }
+        .puzzle-tile::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent 60%);
+        }
+        .puzzle-tile:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            z-index: 5;
+        }
+        .puzzle-tile:active {
+            transform: scale(0.98);
+        }
+        .puzzle-tile.empty {
+            background: linear-gradient(145deg, #e0e0e0, #bdbdbd);
+            border-color: #9e9e9e;
+            cursor: default;
+            opacity: 0.7;
+        }
+        .puzzle-tile.empty:hover {
+            transform: none;
+        }
+        .puzzle-tile.correct {
+            background: linear-gradient(145deg, #66bb6a, #43a047);
+            border-color: #2e7d32;
+            animation: tileCorrect 0.4s ease;
+        }
+        @keyframes tileCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 🔄 لعبة المطابقة */
+        .matching-card {
+            background: linear-gradient(145deg, #fff, #f5f5f5);
+            border-radius: 16px;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .matching-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .matching-card:hover {
+            transform: translateX(5px);
+            border-color: #ffb74d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .matching-card:hover::before {
+            left: 100%;
+        }
+        .matching-card.selected {
+            border-color: #2196f3;
+            background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+            transform: scale(1.03);
+        }
+        .matching-card.matched {
+            background: linear-gradient(145deg, #c8e6c9, #a5d6a7);
+            border-color: #4caf50;
+            opacity: 0.85;
+            cursor: default;
+            animation: matchPop 0.4s ease;
+        }
+        @keyframes matchPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 🎨 لوحة التلوين */
+        .color-palette {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .color-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .color-btn::after {
+            content: '';
+            position: absolute;
+            top: -3px; left: -3px; right: -3px; bottom: -3px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .color-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.3);
+        }
+        .color-btn.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 4px white, 0 0 0 7px currentColor, 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .color-btn.active::after {
+            border-color: currentColor;
+        }
+
+        /* 🏆 بطاقة الشهادة */
+        .certificate-card {
+            background: linear-gradient(145deg, #fff9e6, #ffecb3);
+            border: 8px double #d4af37;
+            border-radius: 24px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: certificateShine 4s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes certificateShine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .certificate-corner {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        .certificate-corner.tl { top: 15px; left: 15px; }
+        .certificate-corner.tr { top: 15px; right: 15px; }
+        .certificate-corner.bl { bottom: 15px; left: 15px; }
+        .certificate-corner.br { bottom: 15px; right: 15px; }
+
+        /* 🎉 تأثيرات الاحتفال */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall 3s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { 
+                transform: translateY(-100px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(720deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 💬 إشعارات التغذية الراجعة */
+        .feedback-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(145deg, #4caf50, #43a047);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            z-index: 10000;
+            animation: toastSlide 2.5s ease-out forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feedback-toast.error {
+            background: linear-gradient(145deg, #f44336, #e53935);
+        }
+        .feedback-toast.stars {
+            background: linear-gradient(145deg, #ffc107, #ff9800);
+            color: #3e2723;
+        }
+        @keyframes toastSlide {
+            0% { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            15% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            85% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(-30px); opacity: 0; }
+        }
+
+        /* 🌟 شريط النقاط */
+        .star-counter {
+            background: linear-gradient(145deg, #ffc107, #ff9800);
+            border: 4px solid white;
+            border-radius: 50px;
+            padding: 8px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: counterPulse 2s ease-in-out infinite;
+        }
+        @keyframes counterPulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 8px 30px rgba(255, 193, 7, 0.5); }
+        }
+        .star-icon {
+            font-size: 1.8rem;
+            animation: starSpin 3s linear infinite;
+        }
+        @keyframes starSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* 📱 استجابة للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .maze-cell { width: 32px; height: 32px; font-size: 1.1rem; }
+            .puzzle-tile { width: 65px; height: 65px; font-size: 1.6rem; }
+            .maze-btn { width: 45px; height: 45px; font-size: 1.4rem; }
+            .title-glow { font-size: 1.8rem !important; }
+            .nav-tab { padding: 8px 16px !important; font-size: 0.9rem !important; }
+            .login-card { padding: 25px 20px; }
+            .login-title { font-size: 1.5rem; }
+        }
+
+        /* 🖨️ إعدادات الطباعة للشهادات - مُحسّنة */
+        @media print {
+            body { 
+                background: white !important; 
+                animation: none !important;
+            }
+            body * { 
+                visibility: hidden; 
+            }
+            #certificatePrintArea, #certificatePrintArea * { 
+                visibility: visible; 
+            }
+            #certificatePrintArea {
+                position: absolute;
+                top: 0; left: 0;
+                width: 100%; height: 100%;
+                padding: 30px;
+                margin: 0;
+                border: 15px double #d4af37 !important;
+                box-shadow: none !important;
+                background: linear-gradient(145deg, #fff9e6, #ffecb3) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print, .nav-tabs, header, footer, .star-counter { 
+                display: none !important; 
+            }
+            .print-actions {
+                display: none !important;
+            }
+        }
+
+        /* ✨ تأثيرات إضافية */
+        .pulse-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid currentColor;
+            animation: pulseRing 1.5s ease-out infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px; height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnim 1.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+        @keyframes sparkleAnim {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* 🎪 تأثير الظهور للقسم */
+        .section {
+            animation: sectionFadeIn 0.5s ease-out;
+        }
+        @keyframes sectionFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 🎨 تأثيرات الفيديو */
+        .video-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-card::before {
+            content: '🎬';
+            position: absolute;
+            top: 10px; right: 10px;
+            font-size: 1.5rem;
+            background: rgba(255,255,255,0.9);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            animation: bounce 2s infinite;
+        }
+        .video-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 🎯 أزرار الإجراءات */
+        .action-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.4s;
+        }
+        .action-btn:hover::after {
+            left: 100%;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .action-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* 🔐 إخفاء المحتوى الرئيسي حتى تسجيل الدخول */
+        #mainContent {
+            display: none;
+        }
+        #mainContent.loaded {
+            display: block;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- 🔐 صفحة تسجيل الدخول -->
+<div id="loginOverlay">
+    <div class="bubble-bg"></div>
+    <div id="floatingEmojis"></div>
+    
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-emojis">
+                <span>🎒</span><span>✨</span><span>🌟</span>
+            </div>
+            <h1 class="login-title title-glow">حقيبة الاحتياط التفاعلية</h1>
+            <p class="login-subtitle">
+                🎯 تعزيز الهوية الوطنية • تنمية القيم • التعلم الممتع
+            </p>
+            <div class="login-teacher">
+                <i class="fas fa-chalkboard-teacher"></i> إعداد: أ. حليمة الريسي - معلمة أول لغة إنجليزية
+            </div>
+            <div class="login-teacher" style="margin-top:8px;background:rgba(255,255,255,0.6);border-color:#4caf50">
+                <i class="fas fa-school"></i> مدرسة الابتكار (الصفوف 1–4) 🏫
+            </div>
+        </div>
+        
+        <form class="login-form" id="loginForm">
+            <div class="input-group">
+                <label for="username"><i class="fas fa-user ml-2"></i> اسم المستخدم</label>
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="username" name="username" placeholder="أدخل اسم المستخدم" required autocomplete="username">
+            </div>
+            
+            <div class="input-group">
+                <label for="password"><i class="fas fa-lock ml-2"></i> كلمة المرور</label>
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+            </div>
+            
+            <div class="login-error" id="loginError">
+                <i class="fas fa-exclamation-circle ml-2"></i> اسم المستخدم أو كلمة المرور غير صحيحة!
+            </div>
+            
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt ml-2"></i> تسجيل الدخول 🚀
+            </button>
+        </form>
+        
+        <div class="login-footer">
+            <p>🔐 هذه الحقيبة التفاعلية مخصصة للمعلمين والطلاب في مدرسة الابتكار</p>
+            <p class="mt-2 text-xs">© 2024 جميع الحقوق محفوظة - أ. حليمة الريسي</p>
+        </div>
+        
+        <!-- نجوم تزين الزوايا -->
+        <div class="absolute top-4 left-4 text-2xl star-twinkle">⭐</div>
+        <div class="absolute top-4 right-4 text-2xl star-twinkle" style="animation-delay:-0.5s">✨</div>
+        <div class="absolute bottom-20 left-4 text-2xl star-twinkle" style="animation-delay:-1s">🌟</div>
+        <div class="absolute bottom-20 right-4 text-2xl star-twinkle" style="animation-delay:-1.5s">⭐</div>
+    </div>
+</div>
+
+<!-- 🎒 المحتوى الرئيسي (مخفي حتى تسجيل الدخول) -->
+<div id="mainContent">
+    <!-- 🌈 خلفية الفقاعات -->
+    <div id="bubbleBg" class="bubble-bg"></div>
+    <div id="floatingEmojisMain"></div>
+
+    <div class="container mx-auto px-3 py-3 max-w-7xl relative z-10">
+        <!-- 🎪 الرأس المتحرك -->
+        <div class="bg-gradient-to-r from-orange-400 via-yellow-300 to-amber-400 rounded-[50px] p-6 md:p-8 text-center shadow-2xl mb-6 relative overflow-hidden backdrop-blur-sm border-4 border-white">
+            <div class="absolute inset-0 opacity-15 bg-[url('image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"white\"><circle cx=\"20\" cy=\"20\" r=\"3\"/><circle cx=\"50\" cy=\"15\" r=\"2\"/><circle cx=\"80\" cy=\"30\" r=\"4\"/><circle cx=\"30\" cy=\"60\" r=\"2.5\"/><circle cx=\"70\" cy=\"70\" r=\"3\"/><circle cx=\"15\" cy=\"85\" r=\"2\"/></svg>')] bg-repeat"></div>
+            
+            <div class="flex justify-center items-center gap-3 flex-wrap relative z-10">
+                <span class="bounce-emoji text-6xl md:text-7xl drop-shadow-lg">🎒✨</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black title-glow leading-tight">حقيبة الاحتياط التفاعلية</h1>
+                <span class="bounce-emoji text-6xl md:text-7xl drop-shadow-lg" style="animation-delay: -0.75s">🌟🎨</span>
+            </div>
+            
+            <div class="mt-4 bg-white/40 inline-block rounded-full px-5 py-2 text-white font-bold text-lg backdrop-blur-sm border-2 border-white/60 shadow-lg">
+                <i class="fas fa-chalkboard-teacher"></i> إعداد: المعلمة الأولى لمادة اللغة الإنجليزية – أ. حليمة الريسي<br>
+                <i class="fas fa-school"></i> مدرسة الابتكار (الصفوف 1–4) 🏫
+            </div>
+            
+            <div class="absolute top-4 left-4 text-2xl star-twinkle">⭐</div>
+            <div class="absolute top-4 right-4 text-2xl star-twinkle" style="animation-delay: -0.5s">✨</div>
+            <div class="absolute bottom-4 left-4 text-2xl star-twinkle" style="animation-delay: -1s">🌟</div>
+            <div class="absolute bottom-4 right-4 text-2xl star-twinkle" style="animation-delay: -1.5s">⭐</div>
+        </div>
+
+        <!-- 🌟 شريط النقاط المتحرك -->
+        <div class="sticky top-3 z-50 flex justify-center mb-4">
+            <div class="star-counter">
+                <i class="fas fa-star star-icon"></i>
+                <span>نجومك:</span>
+                <span id="starCountDisplay" class="text-2xl font-black bg-white/30 px-3 py-1 rounded-full">0</span>
+                <i class="fas fa-sparkles ml-2 animate-pulse"></i>
+            </div>
+        </div>
+
+        <!-- 🎯 أزرار التنقل -->
+        <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-8 sticky top-20 z-40 bg-white/80 backdrop-blur rounded-full p-2 shadow-lg border-2 border-amber-200">
+            <button onclick="showSection('videos')" class="nav-tab active bg-gradient-to-r from-orange-500 to-amber-400 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-bold shadow-md text-sm md:text-base">
+                <i class="fas fa-play-circle ml-1"></i> فيديوهات
+            </button>
+            <button onclick="showSection('games')" class="nav-tab bg-gradient-to-r from-teal-400 to-cyan-400 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-bold shadow-md text-sm md:text-base">
+                <i class="fas fa-gamepad ml-1"></i> ألعاب
+            </button>
+            <button onclick="showSection('coloring')" class="nav-tab bg-gradient-to-r from-pink-400 to-rose-400 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-bold shadow-md text-sm md:text-base">
+                <i class="fas fa-palette ml-1"></i> تلوين
+            </button>
+            <button onclick="showSection('proverbs')" class="nav-tab bg-gradient-to-r from-green-500 to-lime-500 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-bold shadow-md text-sm md:text-base">
+                <i class="fas fa-scroll ml-1"></i> أمثال
+            </button>
+            <button onclick="showSection('rewards')" class="nav-tab bg-gradient-to-r from-amber-400 to-yellow-500 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-bold shadow-md text-sm md:text-base">
+                <i class="fas fa-crown ml-1"></i> تحفيز
+            </button>
+            <button onclick="logout()" class="nav-tab bg-gradient-to-r from-red-400 to-rose-400 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-bold shadow-md text-sm md:text-base">
+                <i class="fas fa-sign-out-alt ml-1"></i> خروج
+            </button>
+        </div>
+
+        <!-- ========================= الأقسام ========================= -->
+        
+        <!-- 🎬 قسم الفيديوهات -->
+        <div id="videosSection" class="section active-section">
+            <h2 class="text-3xl font-extrabold text-center mb-6 text-amber-800 flex items-center justify-center gap-3">
+                <i class="fas fa-tv text-amber-500"></i> الفيديوهات التعليمية 📺
+            </h2>
+            
+            <!-- مشغل الفيديو المدمج -->
+            <div id="inlineVideoPlayer" class="video-player-container bg-white/90 rounded-3xl p-4 shadow-2xl mb-8 hidden transition-all border-4 border-amber-300">
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                    <h3 class="font-bold text-xl text-amber-800" id="currentVideoTitle">🎬 فيديو تعليمي</h3>
+                    <button onclick="closeInlinePlayer()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-1.5 rounded-full font-bold transition shadow">
+                        <i class="fas fa-times"></i> إغلاق
+                    </button>
+                </div>
+                <div class="relative w-full pt-[56.25%] rounded-2xl overflow-hidden bg-black shadow-lg border-4 border-amber-200">
+                    <iframe id="inlineVideoFrame" class="absolute top-0 left-0 w-full h-full" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                </div>
+            </div>
+            
+            <!-- شبكة بطاقات الفيديو -->
+            <div class="video-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5" id="videoGrid"></div>
+        </div>
+
+        <!-- 🎮 قسم الألعاب -->
+        <div id="gamesSection" class="section hidden">
+            <h2 class="text-3xl font-extrabold text-center mb-6 text-teal-700 flex items-center justify-center gap-3">
+                <i class="fas fa-dice-d20 text-teal-500"></i> الألعاب التفاعلية 🎲
+            </h2>
+            <div class="flex flex-wrap justify-center gap-2 mb-6" id="gameTabs"></div>
+            <div id="gameContentArea" class="bg-white/85 backdrop-blur rounded-3xl p-4 md:p-6 shadow-2xl border-4 border-teal-200 min-h-[400px]"></div>
+        </div>
+
+        <!-- 🎨 قسم التلوين -->
+        <div id="coloringSection" class="section hidden">
+            <h2 class="text-3xl font-extrabold text-center mb-6 text-pink-700 flex items-center justify-center gap-3">
+                <i class="fas fa-paint-brush text-pink-500"></i> أنشطة التلوين 🖍️
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white/85 backdrop-blur rounded-3xl p-5 shadow-xl border-4 border-pink-200">
+                    <h3 class="text-xl font-bold mb-4 text-pink-700 flex items-center gap-2">
+                        <i class="fas fa-print"></i> صفحات تلوين جاهزة للطباعة
+                    </h3>
+                    <div class="grid grid-cols-2 gap-3" id="coloringPdfList"></div>
+                    <p class="text-center text-sm text-gray-600 mt-4 italic">
+                        <i class="fas fa-info-circle"></i> اضغط على أي صفحة لفتحها وطباعتها
+                    </p>
+                </div>
+                <div class="bg-white/85 backdrop-blur rounded-3xl p-5 shadow-xl border-4 border-pink-200">
+                    <h3 class="text-xl font-bold mb-4 text-pink-700 flex items-center gap-2">
+                        <i class="fas fa-magic"></i> تلوين إلكتروني تفاعلي
+                    </h3>
+                    <canvas id="digitalCanvas" width="400" height="300" class="w-full border-4 border-pink-300 rounded-2xl bg-white shadow-inner cursor-crosshair"></canvas>
+                    <div class="flex gap-3 mt-4 flex-wrap items-center">
+                        <label class="font-bold text-gray-700">اختر اللون:</label>
+                        <input type="color" id="paintColor" value="#FF6B35" class="w-12 h-12 rounded-full border-2 border-gray-300 cursor-pointer">
+                        <button onclick="clearCanvas()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-full font-bold transition shadow">
+                            <i class="fas fa-eraser"></i> مسح الكل
+                        </button>
+                        <button onclick="saveCanvas()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-bold transition shadow">
+                            <i class="fas fa-download"></i> حفظ
+                        </button>
+                    </div>
+                    <div class="color-palette mt-3">
+                        <div class="color-btn active" style="background:#FF6B35" onclick="setColor('#FF6B35', this)" title="برتقالي"></div>
+                        <div class="color-btn" style="background:#4ECDC4" onclick="setColor('#4ECDC4', this)" title="تركواز"></div>
+                        <div class="color-btn" style="background:#45B7D1" onclick="setColor('#45B7D1', this)" title="أزرق"></div>
+                        <div class="color-btn" style="background:#FFA07A" onclick="setColor('#FFA07A', this)" title="وردي فاتح"></div>
+                        <div class="color-btn" style="background:#98D8C8" onclick="setColor('#98D8C8', this)" title="أخضر فاتح"></div>
+                        <div class="color-btn" style="background:#F7DC6F" onclick="setColor('#F7DC6F', this)" title="أصفر"></div>
+                        <div class="color-btn" style="background:#BB8FCE" onclick="setColor('#BB8FCE', this)" title="بنفسجي"></div>
+                        <div class="color-btn" style="background:#85C1E2" onclick="setColor('#85C1E2', this)" title="أزرق سماوي"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📜 قسم الأمثال -->
+        <div id="proverbsSection" class="section hidden">
+            <h2 class="text-3xl font-extrabold text-center mb-6 text-green-700 flex items-center justify-center gap-3">
+                <i class="fas fa-book-open text-green-500"></i> الأمثال الشعبية العُمانية 🇴🇲
+            </h2>
+            <p class="text-center text-lg mb-6 text-gray-700 font-medium">
+                اختر المعنى الصحيح لكل مثل عماني 💡
+            </p>
+            <div id="proverbGameArea" class="bg-amber-50/90 backdrop-blur rounded-3xl p-5 md:p-6 shadow-2xl border-4 border-green-200"></div>
+        </div>
+
+        <!-- 🏆 قسم التحفيز والشهادات -->
+        <div id="rewardsSection" class="section hidden">
+            <h2 class="text-3xl font-extrabold text-center mb-6 text-amber-700 flex items-center justify-center gap-3">
+                <i class="fas fa-trophy text-amber-500"></i> نظام التحفيز والشهادات 🌟
+            </h2>
+            
+            <div class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-3xl p-6 shadow-2xl backdrop-blur border-4 border-amber-300">
+                <div class="flex flex-wrap gap-4 justify-between items-center p-4 bg-white/60 rounded-2xl border-2 border-amber-200">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-star text-3xl text-yellow-500 star-twinkle"></i>
+                        <div>
+                            <div class="font-bold text-lg">نجومك الكلي:</div>
+                            <div id="starTotalReward" class="text-4xl font-black text-orange-600">0</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-bold text-lg">🏆 الإنجازات:</div>
+                        <div id="achievementsMsg" class="text-amber-800 font-medium">ابدأ الألعاب لتحصل على نجوم!</div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 border-t-4 border-dashed border-amber-300 pt-6">
+                    <h3 class="text-2xl font-bold text-center text-amber-800 mb-4">🎖️ إنشاء شهادة تقدير فورية</h3>
+                    
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-white rounded-2xl p-5 shadow-lg border-2 border-amber-200">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold text-gray-700 mb-1">👤 اسم الطالب/الطالبة:</label>
+                                    <input type="text" id="certStudentName" class="border-3 border-orange-300 rounded-full p-3 w-full font-bold text-lg focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition" placeholder="أدخل اسم الطالب هنا..." maxlength="30">
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold text-gray-700 mb-1">🧑‍🏫 اسم المعلم/المعلمة (قابل للتعديل):</label>
+                                    <input type="text" id="certTeacherName" class="border-3 border-orange-300 rounded-full p-3 w-full font-bold focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition" placeholder="أدخل اسم المعلم" value="أ. حليمة الريسي">
+                                    <p class="text-sm text-amber-700 mt-2 font-medium bg-amber-50 p-2 rounded-lg border border-amber-200">
+                                        <i class="fas fa-info-circle"></i> تحت إشراف: <strong>أ. حليمة الريسي</strong> – معلمة أول لغة إنجليزية
+                                    </p>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold text-gray-700 mb-1">📜 اختر نموذج الشهادة:</label>
+                                    <select id="certTemplateSelect" class="border-2 border-orange-300 rounded-full p-3 w-full font-medium focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition bg-white">
+                                        <option value="1">🎓 التفوق والنشاط - مشاركة متميزة</option>
+                                        <option value="2">🎈 النشاط والمرح - نجمة الصف</option>
+                                        <option value="3">🏅 الحافز والتحفيز - إبداع ومثابرة</option>
+                                        <option value="4">🤝 المشاركة والجد - روح التعاون</option>
+                                        <option value="5">🌟 التشجيع على التعلم - ذكي ومبدع</option>
+                                        <option value="6">💡 الابتكار والإبداع - شهادة خاصة</option>
+                                        <option value="7">💪 الحافز الشخصي - جهد مستمر</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="flex flex-col sm:flex-row gap-3 mt-4">
+                                    <button onclick="generateCertificate('preview')" class="action-btn flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-4 py-3 rounded-full font-bold shadow-lg transition flex items-center justify-center gap-2">
+                                        <i class="fas fa-eye"></i> معاينة
+                                    </button>
+                                    <button onclick="generateCertificate('print')" class="action-btn flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white px-4 py-3 rounded-full font-bold shadow-lg transition flex items-center justify-center gap-2">
+                                        <i class="fas fa-print"></i> طباعة
+                                    </button>
+                                    <button onclick="generateCertificate('save')" class="action-btn flex-1 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-4 py-3 rounded-full font-bold shadow-lg transition flex items-center justify-center gap-2">
+                                        <i class="fas fa-file-pdf"></i> حفظ
+                                    </button>
+                                </div>
+                                <p class="text-xs text-gray-500 text-center mt-2">
+                                    <i class="fas fa-lightbulb"></i> للحفظ كـ PDF: اختر "طباعة" ثم "حفظ كـ PDF"
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div id="certificatePreview" class="flex-1 bg-amber-50 rounded-2xl p-4 border-4 border-dashed border-amber-300 flex items-center justify-center min-h-[300px]">
+                            <div class="text-center text-gray-500">
+                                <i class="fas fa-certificate text-6xl mb-3 opacity-50"></i>
+                                <p class="font-medium">أدخل اسم الطالب واضغط على "معاينة" لعرض الشهادة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="confettiContainer"></div>
+</div>
+
+<script>
+    // ======================= 🔐 تسجيل الدخول =======================
+    const VALID_USERNAME = 'halima';
+    const VALID_PASSWORD = 'halima@1234';
+    
+    // إنشاء فقاعات لصفحة الدخول
+    function createLoginBubbles() {
+        const container = document.querySelector('#loginOverlay .bubble-bg');
+        const colors = ['#ff9a9e', '#fecfef', '#a18cd1', '#fad0c4', '#ffd1ff', '#c1dfc4', '#b5fffc'];
+        for(let i = 0; i < 25; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 80 + 30;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const left = Math.random() * 100;
+            const delay = Math.random() * 25;
+            const duration = Math.random() * 20 + 15;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${left}%`;
+            bubble.style.bottom = `-${size}px`;
+            bubble.style.background = `radial-gradient(circle at 30% 30%, ${color}40, ${color}10)`;
+            bubble.style.animationDelay = `${delay}s`;
+            bubble.style.animationDuration = `${duration}s`;
+            container.appendChild(bubble);
+        }
+    }
+    
+    // إنشاء إيموجي عائم لصفحة الدخول
+    function createLoginFloatingEmojis() {
+        const container = document.getElementById('floatingEmojis');
+        const emojis = ["🎈", "⭐", "🌈", "🍭", "🦋", "🌸", "🐟", "🚀", "🎨", "🌻", "🎀", "🎠", "🧸", "🎪", "🎡"];
+        for(let i = 0; i < 20; i++) {
+            const span = document.createElement('span');
+            span.className = 'floating-emoji';
+            span.innerText = emojis[i % emojis.length];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+            span.style.animationDuration = (15 + Math.random() * 25) + 's';
+            span.style.animationDelay = (-Math.random() * 25) + 's';
+            container.appendChild(span);
+        }
+    }
+    
+    // معالجة نموذج تسجيل الدخول
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('loginError');
+        
+        if(username === VALID_USERNAME && password === VALID_PASSWORD) {
+            // تسجيل دخول ناجح
+            errorDiv.style.display = 'none';
+            
+            // تأثير احتفالي
+            createConfetti();
+            showToast("🎉 مرحباً بك أ. حليمة! تم تسجيل الدخول بنجاح!", "success");
+            
+            // إخفاء صفحة الدخول وإظهار المحتوى الرئيسي
+            setTimeout(() => {
+                document.getElementById('loginOverlay').style.opacity = '0';
+                document.getElementById('loginOverlay').style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    document.getElementById('loginOverlay').style.display = 'none';
+                    document.getElementById('mainContent').classList.add('loaded');
+                    
+                    // تهيئة المحتوى الرئيسي
+                    initMainContent();
+                }, 500);
+            }, 800);
+        } else {
+            // خطأ في البيانات
+            errorDiv.style.display = 'block';
+            errorDiv.classList.add('shake');
+            setTimeout(() => errorDiv.classList.remove('shake'), 500);
+            
+            // اهتزاز حقول الإدخال
+            document.getElementById('username').classList.add('shake');
+            document.getElementById('password').classList.add('shake');
+            setTimeout(() => {
+                document.getElementById('username').classList.remove('shake');
+                document.getElementById('password').classList.remove('shake');
+            }, 500);
+            
+            showToast("❌ اسم المستخدم أو كلمة المرور غير صحيحة!", "error");
+        }
+    });
+    
+    // دالة تسجيل الخروج
+    function logout() {
+        if(confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+            // إعادة تعيين المتغيرات
+            totalStars = 0;
+            currentSection = 'videos';
+            
+            // إخفاء المحتوى الرئيسي وإظهار صفحة الدخول
+            document.getElementById('mainContent').classList.remove('loaded');
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('loginOverlay').style.opacity = '1';
+            
+            // إعادة تعيين النموذج
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginError').style.display = 'none';
+            
+            showToast("👋 تم تسجيل الخروج بنجاح!", "success");
+        }
+    }
+    
+    // ======================= 📦 البيانات =======================
+    const videoDriveIds = [
+        "1PUGGwsLxI1j3jcMJ8XlT81GiqbpacoPO","1MSFjqA3ZIls9jT5SaYH6-djk82Bqe82A","1oHcoKKJ_ZD0VZAwBUko2gEnAI6jpTTfE","1zs8ZOFss_WYP-AMEIAOsnr-9CKZh6umr","1-PlaQWaIkRWtE38L5Z8ljimaDV6C0uc5",
+        "1lWG55Yw5vcNPVWPk4fP9wj_GnWcFLaQ8","1Fsukn8z903kB4huWKJagunVn35KdNFcm","1nMW74icdu80G4eLGoYWaAHM9cHe6VUV2","1aPW-tzahuxXFZdCJH5kWGMvk22rhJSOh","153wA9EFf6XPvcxlJGmMo7d9xFANIT8gH",
+        "1O1PsJ3clZZ9MxWES5S-IxVmmJTInscR8","1mUmkz7L7B_aHXFJ9T-9LdkbytWFKFGQ5","1Zo5DgGW9xvsM1bkbgYpGFY0Kd_nQcWl0","1tXR90NN_odJGBdGHDX6pFR8ATCcXNPWj","1yrk11j4rvY6c4yvihb1uVQtplxOOCK0G",
+        "1Htmu__D3fl_G2ngf3XjrVRMIoh-l05cN","1rL5_nJycj6pmbJajOi3uD6pZ1zye8wl7","13FJY5bHfwWsuxOeMx54U69BMPQdugM_X","1xpcyTF_spBBHPIH6pXQfLnkO4npNIbwS","1Hbx40hZk-EBOX-nvmAc_ZrR0fr2YYEdY",
+        "1_XUf_vSYI6pbQ8XtfkRitA6lGEAht9px","1joRZ16zXbbGMXAcQ4pRqOfCEX7POJ8Xu","1ppNYHf6-POwDCk9Y8borOuZ5qBtkjAVw","1xCg2rmFoK_-51Sw7oLd3UU-NJ2iZBvwc","1W4d1fblr_1JO-A-JtifdX-EBT0xaYddE",
+        "1eIL4fTvfsQGAzo3C-nqlurD5Dw58WsWe","12g0BQGJtiA9R5g6XCCuu_p3pGaJziMgu","1B4FxykSp_nHPbTTDyoyCq3uh8I8RGnKo","1fmSZiaqGqKCd0M038xeudrTJHe0CXizq","1iS_o6aDXYUAM-aqfzKnbUn4E7wK7uL1z",
+        "1r6BEFkmKauWS2ucevdDerjP8wzpJGv6l","1-ssA4m_UGc4yRLMErJc7ybjeYoS_P4v2","1X39sicUIn-e7zgHfeRGqcQm0DyUUUaZX","1LB2j4gnaGX6bhCQillH4y17DGRyiVL0o","1eHs1yqY4DHc23eaJCuN4Ok5gn87bHPix",
+        "1wvggpJuOzvPxCFoVC1Yk0dZ0ASydqww8","1Hpa7DUUkL1iTfa4MIIDpwJps7B5BStWV","173uWCC2RgKRRSm_SGHSLHpoOcIDFWOBc","1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR","1UkRWrAk6_x5K0GYdTj8AwUySReYhdyWM",
+        "1g2KM0AhPvV-tHbrM82IQWrF_Pa2Uq-3-","1hxO3Nv8D7-EL24KIfq-JdoQS59UmYAT3","1xG3RZupVdj6ZUTn5wPwcy4t-ay6kXOKn","1GTRfCsxdobBbMju8nfIiKmjLlm2GJA5j","1IYO409RLdGj3W_CHNOMKqLJb3by43blK",
+        "1CtlIGzYJIH8zyj9An49bxE0Q_wWv3CuC","1zHvZ8nt-5ohKtHD4LLjuZUXJs2v0_EYV","1tyygpM0EFnSqx2s8I7NUtnOoDjLAbevR","1fdVhnWfop3tsl_L4QTP0l9Rg4Pv5v4fe","1iZVJGq3BHBfwzLntq9OrCo32kGWUyJes",
+        "1LWgdn2zxIX0JGdEvfSjZBL61_Nux0jhh","1afziblnLXblalFU3thoAkfEwMZ1Ohk-g","1dp92mLZZ6ruEXzvHiIxX9F_AaMOhFvOt","1sMrsQirXW3Dy13c0mTbJJLop_c9wXUXP","1___W5M4xJJaO-uEndDYP8gty-ItfLQEB",
+        "119lFSCeyfpJhxUgVP3AXnPRQV0SU5O9-","1lCnG5zXX_UFqt8mM9fVhxycYnEwgMekl","1QzhGzyc_sc7Wzt8mO09ZxiQCIOur0pa5","19qenirSyJYnSfSpviI66WdhKg4gtj9-h","1TcML_YH8U1SyMLvo-l13PNwwgz45I-vn",
+        "1gl1EuJxK9OeM0DUtGYpaexGiTWM2qD-B","1G1mEEXid4r8EcIa6m5Gf-vWZp0zi1n5w"
+    ];
+    
+    const videoTitles = [
+        "فيديو تعليمي 1 🎬", "فيديو تعليمي 2 🎬", "فيديو تعليمي 3 🎬",
+        "فيديو تعليمي 4 🎬", "فيديو تعليمي 5 🎬", "فيديو تعليمي 6 🎬",
+        "فيديو تعليمي 7 🎬", "فيديو تعليمي 8 🎬", "فيديو تعليمي 9 🎬",
+        "فيديو تعليمي 10 🎬", "فيديو تعليمي 11 🎬", "فيديو تعليمي 12 🎬",
+        "فيديو تعليمي 13 🎬", "فيديو تعليمي 14 🎬", "فيديو تعليمي 15 🎬",
+        "فيديو تعليمي 16 🎬", "فيديو تعليمي 17 🎬", "فيديو تعليمي 18 🎬",
+        "فيديو تعليمي 19 🎬", "فيديو تعليمي 20 🎬", "فيديو تعليمي 21 🎬",
+        "فيديو تعليمي 22 🎬", "فيديو تعليمي 23 🎬", "فيديو تعليمي 24 🎬",
+        "فيديو تعليمي 25 🎬", "فيديو تعليمي 26 🎬", "فيديو تعليمي 27 🎬",
+        "فيديو تعليمي 28 🎬", "فيديو تعليمي 29 🎬", "فيديو تعليمي 30 🎬",
+        "فيديو تعليمي 31 🎬", "فيديو تعليمي 32 🎬", "فيديو تعليمي 33 🎬",
+        "فيديو تعليمي 34 🎬", "فيديو تعليمي 35 🎬", "فيديو تعليمي 36 🎬",
+        "فيديو تعليمي 37 🎬", "فيديو تعليمي 38 🎬", "فيديو تعليمي 39 🎬",
+        "فيديو تعليمي 40 🎬", "فيديو تعليمي 41 🎬", "فيديو تعليمي 42 🎬",
+        "فيديو تعليمي 43 🎬", "فيديو تعليمي 44 🎬", "فيديو تعليمي 45 🎬",
+        "فيديو تعليمي 46 🎬", "فيديو تعليمي 47 🎬", "فيديو تعليمي 48 🎬",
+        "فيديو تعليمي 49 🎬", "فيديو تعليمي 50 🎬", "فيديو تعليمي 51 🎬",
+        "فيديو تعليمي 52 🎬", "فيديو تعليمي 53 🎬", "فيديو تعليمي 54 🎬",
+        "فيديو تعليمي 55 🎬", "فيديو تعليمي 56 🎬", "فيديو تعليمي 57 🎬",
+        "فيديو تعليمي 58 🎬", "فيديو تعليمي 59 🎬", "فيديو تعليمي 60 🎬",
+        "فيديو تعليمي 61 🎬", "فيديو تعليمي 62 🎬", "فيديو تعليمي 63 🎬",
+        "فيديو تعليمي 64 🎬"
+    ];
+    
+    const omanQuiz = [
+        {q:"ما عاصمة سلطنة عُمان؟",opts:["صلالة","مسقط","نزوى"],ans:1},
+        {q:"مدينة فيها بحر وجبال وهي العاصمة؟",opts:["صور","مسقط","صحار"],ans:1},
+        {q:"ما لون علم عُمان؟",opts:["أخضر فقط","أبيض وأحمر وأخضر","أزرق وأصفر"],ans:1},
+        {q:"مكان فيه رمال كثيرة للتخييم؟",opts:["الجبل","الصحراء","البحر"],ans:1},
+        {q:"ما اسم العملة في عُمان؟",opts:["ريال","دينار","درهم"],ans:0},
+        {q:"مدينة مشهورة بالخريف والجو البارد؟",opts:["صلالة","مسقط","عبري"],ans:0},
+        {q:"ماذا يحيط بعُمان من جهة الشرق؟",opts:["بحر","جبل","صحراء"],ans:0},
+        {q:"سفينة الصحراء؟",opts:["حصان","جمل","بقرة"],ans:1},
+        {q:"اللباس التقليدي للرجال؟",opts:["دشداشة","بدلة","عباءة"],ans:0},
+        {q:"شيء نلبسه في الرأس من الزي العُماني؟",opts:["قبعة","كمّة","خوذة"],ans:1},
+        {q:"أشهر قلعة في عُمان؟",opts:["قلعة نزوى","برج خليفة","قلعة القاهرة"],ans:0},
+        {q:"مكان عالي هواء بارد؟",opts:["البحر","الجبل","السوق"],ans:1},
+        {q:"البحر الذي يطل على عُمان؟",opts:["الأحمر","بحر العرب","الأسود"],ans:1},
+        {q:"حلوى عُمانية مشهورة؟",opts:["الأرز","الحلوى العُمانية","الخبز"],ans:1},
+        {q:"مدينة تاريخية قديمة؟",opts:["نزوى","دبي","جدة"],ans:0},
+        {q:"حيوان بحري كبير في بحر عُمان؟",opts:["قطة","حوت","دجاجة"],ans:1},
+        {q:"الخنجر التقليدي في عُمان؟",opts:["سيف","خنجر","رمح"],ans:1},
+        {q:"مكان نشتري منه الهدايا؟",opts:["المدرسة","السوق","المستشفى"],ans:1},
+        {q:"موسم جميل في جنوب عُمان؟",opts:["الصيف","الشتاء","الخريف"],ans:2},
+        {q:"مكان فيه ماء ونسبح؟",opts:["الصحراء","البحر","الجبل"],ans:1},
+        {q:"شعار سلطنة عُمان؟",opts:["النخلة","السيفان والخنجر","الأسد"],ans:1},
+        {q:"مكان نصلي فيه؟",opts:["المدرسة","المسجد","السوق"],ans:1},
+        {q:"مدينة ساحلية في عُمان؟",opts:["صور","نزوى","عبري"],ans:0},
+        {q:"شيء للصيد في البحر؟",opts:["قلم","شبكة","كتاب"],ans:1},
+        {q:"أشهر سوق تقليدي؟",opts:["سوق مطرح","سوق دبي","سوق الرياض"],ans:0},
+        {q:"مكان به أشجار وماء في الجبال؟",opts:["وادي","صحراء","شارع"],ans:0},
+        {q:"الجبال المشهورة في عُمان؟",opts:["الألب","الحجر","الهيمالايا"],ans:1},
+        {q:"نركبه للتنقل في البحر؟",opts:["سيارة","سفينة","دراجة"],ans:1},
+        {q:"أشهر حصن في بهلاء؟",opts:["حصن بهلاء","برج إيفل","قصر الحمراء"],ans:0},
+        {q:"مكان ندرس ونتعلم؟",opts:["السوق","المدرسة","الحديقة"],ans:1},
+        {q:"حيوان يعيش في الجبال؟",opts:["الماعز الجبلي","فيل","زرافة"],ans:0},
+        {q:"شيء نشربه ضروري للحياة؟",opts:["عصير","ماء","قهوة"],ans:1},
+        {q:"ميناء مشهور في مسقط؟",opts:["ميناء مطرح","لندن","نيويورك"],ans:0},
+        {q:"نلبسه في القدم؟",opts:["قبعة","حذاء","نظارة"],ans:1},
+        {q:"نوع من التمور في عُمان؟",opts:["خلاص","تفاح","موز"],ans:0},
+        {q:"مكان فيه ألعاب للأطفال؟",opts:["المستشفى","الحديقة","البنك"],ans:1},
+        {q:"رقصة شعبية عُمانية؟",opts:["العيالة","الباليه","السامبا"],ans:0},
+        {q:"نكتب به على الورق؟",opts:["ملعقة","قلم","كوب"],ans:1},
+        {q:"طائر مشهور في عُمان؟",opts:["النسر","البطريق","الكنغر"],ans:0},
+        {q:"يضيء في السماء ليلاً؟",opts:["الشمس","القمر","البحر"],ans:1}
+    ];
+    
+    const tfList = [
+        {text:"عاصمة عُمان هي مسقط", correct:true},
+        {text:"صلالة تقع في شمال عُمان", correct:false},
+        {text:"العملة هي الريال العُماني", correct:true},
+        {text:"عُمان ليس لها بحر", correct:false},
+        {text:"الخنجر من التراث العُماني", correct:true},
+        {text:"الجمل يعيش في البحر", correct:false},
+        {text:"علم عُمان فيه 3 ألوان", correct:true},
+        {text:"نزوى مدينة تاريخية", correct:true},
+        {text:"الحوت يعيش في الصحراء", correct:false},
+        {text:"جبال الحجر في عُمان", correct:true},
+        {text:"سوق مطرح مشهور", correct:true},
+        {text:"القمر يظهر في النهار فقط", correct:false}
+    ];
+    
+    const proverbs20 = [
+        {proverb:"اللي ما يعرف الصقر يشويه", options:["الشخص الشجاع","الجاهل بقيمة الشيء","الطباخ السيئ"], ans:1},
+        {proverb:"من حفر حفرة لأخيه وقع فيها", options:["التعاون","الجزاء من جنس العمل","الصداقة"], ans:1},
+        {proverb:"الصبر مفتاح الفرج", options:["الغضب حل","الصبر يؤدي للراحة","السرعة أفضل"], ans:1},
+        {proverb:"يد واحدة ما تصفق", options:["العمل الفردي أفضل","التعاون ضروري","اليد ضعيفة"], ans:1},
+        {proverb:"الجار قبل الدار", options:["أهمية المال","اختيار الجار مهم","البيت أهم"], ans:1},
+        {proverb:"اللي فات مات", options:["الماضي مهم","لا فائدة من التفكير في الماضي","الموت قريب"], ans:1},
+        {proverb:"في التأني السلامة", options:["السرعة مفيدة","التسرع جيد","التأني أفضل"], ans:2},
+        {proverb:"العين ما تعلى على الحاجب", options:["التكبر","احترام الأكبر","قوة العين"], ans:1},
+        {proverb:"كل تأخيرة فيها خيرة", options:["التأخير سيئ","كل شيء له سبب جيد","السرعة أهم"], ans:1},
+        {proverb:"اللي ما يطول العنب يقول حامض", options:["الرضا","الحسد والتبرير","الطموح"], ans:1},
+        {proverb:"الكتاب يُقرأ من عنوانه", options:["لا نحكم على الناس","المظهر يدل أحيانًا","القراءة مهمة"], ans:1},
+        {proverb:"السكوت علامة الرضا", options:["الصمت دائمًا سيئ","الصمت يعني الموافقة","الكلام أفضل"], ans:1},
+        {proverb:"الوقت كالسيف إن لم تقطعه قطعك", options:["الوقت غير مهم","استغلال الوقت مهم","السيف خطير"], ans:1},
+        {proverb:"درهم وقاية خير من قنطار علاج", options:["العلاج أفضل","الوقاية أهم","المال مهم"], ans:1},
+        {proverb:"رب ضارة نافعة", options:["الضرر دائم","قد يكون في الشر خير","لا يوجد خير"], ans:1},
+        {proverb:"اللي يعيش ياما يشوف", options:["الحياة قصيرة","كثرة التجارب مع العمر","النوم كثير"], ans:1},
+        {proverb:"الحرامي على راسه ريشة", options:["السارق قوي","المذنب يظهر نفسه","الريش جميل"], ans:1},
+        {proverb:"كل شاة معلقة من عرقوبها", options:["العدالة","كل شخص مسؤول عن نفسه","الزراعة"], ans:1},
+        {proverb:"اسأل مجرب ولا تسأل طبيب", options:["الطبيب أفضل","الخبرة مهمة","السؤال غير مهم"], ans:1},
+        {proverb:"الطمع يقل ما جمع", options:["الطمع مفيد","الطمع يضيع الرزق","الجمع مهم"], ans:1}
+    ];
+    
+    const coloringPdfs = [
+        "16M3E6CQbXDcBnfiLTrmYgTNIzKimZnxQ",
+        "1DA0lC6-yrzVEJkhubu5RmFhmEpwAfYC3",
+        "1DkAKHdAO5lSBpB2MYBsr53eXbRB3x29z",
+        "1gV8ZpROrczqp9LBAAyFT5I7CLtfSh7Vk",
+        "1ofXpWaAm81yRshjCsCzIu1vbmWsbD4io",
+        "1p500rgPPIbxLDEiKljA7pT513cYy0NVD"
+    ];
+    
+    const matchingSets = [
+        {words:["مسقط","صلالة","صحار","نزوى"], meanings:["العاصمة","مدينة الجنوب","مدينة الشمال","مدينة الداخلية"]},
+        {words:["أسد","نملة","نسر","دولفين"], meanings:["ملك الغابة","العمل الجاد","ملك السماء","صديق البحر"]},
+        {words:["شمس","قمر","نجم","أرض"], meanings:["نجم النهار","صديق الليل","نقطة مضيئة","كوكب الحياة"]},
+        {words:["ماء","هواء","تراب","نار"], meanings:["سر الحياة","أنفاسنا","أرضنا","طاقتنا"]},
+        {words:["قراءة","كتابة","استماع","تحدث"], meanings:["عالم المعرفة","فن التعبير","فن الفهم","فن التواصل"]},
+        {words:["صبر","أمانة","صدق","احترام"], meanings:["مفتاح النجاح","كنز الإنسان","طريق الثقة","أساس العلاقات"]},
+        {words:["تفاح","موز","برتقال","عنب"], meanings:["فاكهة حمراء","فاكهة صفراء","فاكهة برتقالية","فاكهة عنقودية"]},
+        {words:["قطار","طائرة","سيارة","سفينة"], meanings:["حديد السكة","طائر السماء","عجلة الطريق","راكبة البحر"]},
+        {words:["ربيع","صيف","خريف","شتاء"], meanings:["فصل الأزهار","فصل الحرارة","فصل الأوراق","فصل المطر"]},
+        {words:["مدرسة","مسجد","بيت","سوق"], meanings:["بيت العلم","بيت الله","مأوى الأسرة","مكان البيع"]}
+    ];
+    
+    const puzzleImages = ["🇴🇲","🕌","🏜️","🐪","🌴","🏰","🌊","🎭","🍯","🏔️"];
+    
+    const certTemplates = {
+        1: {title:"شهادة التفوق والنشاط", reason:"لـ تفاعله/ا ومشاركته الفعّالة والمتميزة في حصة الاحتياط 💡", message:"✨ لقد أظهرت حب التعلم وروح المبادرة!<br>🌟 أنت مثال للجد والاجتهاد!<br>🎉 استمر في التألق والتفوق!"},
+        2: {title:"شهادة النشاط والمرح", reason:"لـ نشاطه/ا وحماسه/ا في حصة الاحتياط 💡", message:"🌈 أنت نجمة مضيئة في صفك!<br>💪 نشجعك دائمًا على العطاء والمشاركة!<br>🎨 تابع رسم النجاح بألوانك الخاصة!"},
+        3: {title:"شهادة الحافز والتحفيز", reason:"لـ إبداعه/ا ومشاركته الفعّالة في الحصة 💡", message:"🌟 أنت مثال للصبر والمثابرة!<br>🎉 كل يوم تزداد مهاراتك وتميزك!<br>✨ استمر في رحلتك نحو النجاح!"},
+        4: {title:"شهادة المشاركة والجد", reason:"لـ حماسه/ا وتفاعله/ا الفعّال 💡", message:"💡 لقد أسهمت في إنجاح الحصة بأفكارك!<br>🌟 أنت مثال للشجاعة وحب التعلم!<br>🎉 استمر في التقدم والتميز!"},
+        5: {title:"شهادة التشجيع على التعلم", reason:"لـ مشاركته/ا الفعّالة وإبداعه/ا 💡", message:"🌈 أنت فتى/فتاة ذكي/ة ومبدع/ة!<br>💪 استمر في تطوير مهاراتك ومواهبك!<br>🎉 نحن فخورون بك جدًا!"},
+        6: {title:"شهادة الابتكار والإبداع", reason:"لـ نشاطه/ا ومساهمته/ا في حصة الاحتياط 💡", message:"🌟 أظهرت روح المبادرة والإبداع!<br>✨ استمر في التفوق والتعلم!<br>🎉 كل يوم يضيف إنجاز جديد لموهبتك!"},
+        7: {title:"شهادة الحافز الشخصي", reason:"لـ جهده/ا وتفاعله/ا في الحصة 💡", message:"💡 أنت مثال للجد والمثابرة!<br>🌈 نحن واثقون أنك ستصل إلى أعلى النجوم!<br>🎉 استمر في رحلتك الممتعة نحو النجاح!"}
+    };
+    
+    let totalStars = 0;
+    let currentSection = 'videos';
+    
+    // ======================= 🎨 وظائف الخلفية والتأثيرات =======================
+    function createBubbles() {
+        const container = document.getElementById('bubbleBg');
+        const colors = ['#ff9a9e', '#fecfef', '#a18cd1', '#fad0c4', '#ffd1ff', '#c1dfc4', '#b5fffc'];
+        for(let i = 0; i < 30; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 80 + 30;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const left = Math.random() * 100;
+            const delay = Math.random() * 25;
+            const duration = Math.random() * 20 + 15;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${left}%`;
+            bubble.style.bottom = `-${size}px`;
+            bubble.style.background = `radial-gradient(circle at 30% 30%, ${color}40, ${color}10)`;
+            bubble.style.animationDelay = `${delay}s`;
+            bubble.style.animationDuration = `${duration}s`;
+            container.appendChild(bubble);
+        }
+    }
+    
+    function createFloatingEmojis() {
+        const container = document.getElementById('floatingEmojisMain');
+        const emojis = ["🎈", "⭐", "🌈", "🍭", "🦋", "🌸", "🐟", "🚀", "🎨", "🌻", "🎀", "🎠", "🧸", "🎪", "🎡"];
+        for(let i = 0; i < 25; i++) {
+            const span = document.createElement('span');
+            span.className = 'floating-emoji';
+            span.innerText = emojis[i % emojis.length];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+            span.style.animationDuration = (15 + Math.random() * 25) + 's';
+            span.style.animationDelay = (-Math.random() * 25) + 's';
+            container.appendChild(span);
+        }
+    }
+    
+    function createConfetti() {
+        const container = document.getElementById('confettiContainer');
+        const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
+        for(let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.width = (Math.random() * 8 + 6) + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+            container.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+        }
+    }
+    
+    function createSparkle(x, y) {
+        for(let i = 0; i < 8; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = (x + (Math.random() - 0.5) * 40) + 'px';
+            sparkle.style.top = (y + (Math.random() - 0.5) * 40) + 'px';
+            sparkle.style.backgroundColor = ['#ffd700', '#ff6b6b', '#4ecdc4', '#fff'][Math.floor(Math.random() * 4)];
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1500);
+        }
+    }
+    
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `feedback-toast ${type === 'error' ? 'error' : type === 'stars' ? 'stars' : ''}`;
+        toast.innerHTML = `<i class="fas ${type === 'error' ? 'fa-times-circle' : type === 'stars' ? 'fa-star' : 'fa-check-circle'}"></i> ${message}`;
+        document.body.appendChild(toast);
+        try {
+            if(type === 'success') {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.type = 'sine';
+                oscillator.frequency.value = 880;
+                gainNode.gain.value = 0.1;
+                oscillator.start();
+                setTimeout(() => { oscillator.stop(); }, 150);
+            }
+        } catch(e) {}
+        setTimeout(() => toast.remove(), 2500);
+    }
+    
+    function addStars(amount, message) {
+        totalStars += amount;
+        updateStarsUI();
+        showToast(message + ` +${amount} ⭐`, 'stars');
+        if(totalStars % 5 === 0 && totalStars > 0) {
+            createConfetti();
+            showToast(`🎉 إنجاز! وصلت إلى ${totalStars} نجمة!`, 'success');
+        }
+    }
+    
+    function updateStarsUI() {
+        document.getElementById("starCountDisplay").innerText = totalStars;
+        document.getElementById("starTotalReward").innerText = totalStars;
+        const achievements = document.getElementById('achievementsMsg');
+        if(totalStars >= 50) achievements.innerText = "🏆 أسطورة الألعاب! استمر في التألق!";
+        else if(totalStars >= 30) achievements.innerText = "🌟 نجم ساطع! أداء رائع!";
+        else if(totalStars >= 15) achievements.innerText = "⭐ بدأت رحلة النجاح!";
+        else achievements.innerText = "ابدأ الألعاب لتحصل على نجوم!";
+    }
+    
+    function showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+        document.getElementById(sectionId + "Section").classList.remove('hidden');
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        currentSection = sectionId;
+        window.scrollTo({ top: 100, behavior: 'smooth' });
+        if(sectionId === 'games' && !document.getElementById('gameContentArea').children.length) {
+            buildGameTabs();
+            loadGame('quiz');
+        }
+    }
+    
+    function loadVideos() {
+        const grid = document.getElementById('videoGrid');
+        grid.innerHTML = "";
+        videoDriveIds.forEach((id, idx) => {
+            const card = document.createElement('div');
+            card.className = "video-card bg-white rounded-2xl overflow-hidden shadow-lg cursor-pointer border-4 border-amber-200 hover:border-amber-400";
+            const title = videoTitles[idx] || `فيديو تعليمي ${idx+1}`;
+            card.innerHTML = `
+                <div class="bg-gradient-to-r from-orange-300 to-yellow-300 h-32 md:h-40 flex items-center justify-center relative">
+                    <i class="fas fa-play-circle text-5xl md:text-6xl text-white drop-shadow-lg"></i>
+                    <div class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
+                        <i class="fas fa-clock"></i> 3-5 دقيقة
+                    </div>
+                </div>
+                <div class="p-3 font-bold text-center text-gray-700 text-sm md:text-base">
+                    ${title}
+                </div>
+            `;
+            card.onclick = () => playInlineVideo(id, title);
+            grid.appendChild(card);
+        });
+    }
+    
+    function playInlineVideo(videoId, title) {
+        const playerDiv = document.getElementById('inlineVideoPlayer');
+        const iframe = document.getElementById('inlineVideoFrame');
+        const videoTitleSpan = document.getElementById('currentVideoTitle');
+        videoTitleSpan.innerHTML = `<i class="fas fa-play-circle text-amber-500"></i> ${title}`;
+        iframe.src = `https://drive.google.com/file/d/${videoId}/preview`;
+        playerDiv.classList.remove('hidden');
+        playerDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast("🎬 جاري تشغيل الفيديو...", "success");
+    }
+    
+    function closeInlinePlayer() {
+        const playerDiv = document.getElementById('inlineVideoPlayer');
+        const iframe = document.getElementById('inlineVideoFrame');
+        iframe.src = "";
+        playerDiv.classList.add('hidden');
+    }
+    
+    function buildGameTabs() {
+        const tabs = [
+            {id:'quiz', name:'❓ اختبار عُمان', color:'from-blue-500 to-cyan-400'},
+            {id:'tf', name:'✅ صح/خطأ', color:'from-green-500 to-lime-400'},
+            {id:'maze', name:'🌀 متاهات', color:'from-purple-500 to-pink-400'},
+            {id:'puzzle', name:'🧩 بازل', color:'from-amber-500 to-orange-400'},
+            {id:'matching', name:'🔄 مطابقة', color:'from-teal-500 to-emerald-400'}
+        ];
+        const container = document.getElementById('gameTabs');
+        container.innerHTML = "";
+        tabs.forEach((tab, index) => {
+            const btn = document.createElement('button');
+            btn.className = `nav-tab bg-gradient-to-r ${tab.color} text-white px-3 md:px-5 py-2 rounded-full font-bold shadow-md text-sm md:text-base`;
+            btn.innerHTML = `<i class="fas ${index === 0 ? 'fa-question-circle' : index === 1 ? 'fa-check-double' : index === 2 ? 'fa-maze' : index === 3 ? 'fa-puzzle-piece' : 'fa-exchange-alt'} ml-1"></i> ${tab.name}`;
+            btn.onclick = () => loadGame(tab.id);
+            container.appendChild(btn);
+        });
+        loadGame('quiz');
+    }
+    
+    function loadGame(type) {
+        const area = document.getElementById('gameContentArea');
+        area.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-4xl text-amber-500"></i><p class="mt-3 font-bold">جاري التحميل...</p></div>';
+        setTimeout(() => {
+            if(type === 'quiz') loadMCQ();
+            else if(type === 'tf') loadTrueFalse();
+            else if(type === 'maze') loadMaze();
+            else if(type === 'puzzle') loadPuzzle();
+            else if(type === 'matching') loadMatching();
+        }, 300);
+    }
+    
+    let currentMcqIndex = 0, mcqScore = 0;
+    function loadMCQ() {
+        const q = omanQuiz[currentMcqIndex];
+        const area = document.getElementById('gameContentArea');
+        area.innerHTML = `
+            <div class="text-center mb-4">
+                <span class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full font-bold text-sm">سؤال ${currentMcqIndex + 1} من ${omanQuiz.length}</span>
+                <div class="mt-2 text-amber-600 font-bold">⭐ نتيجتك: ${mcqScore}</div>
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-4 md:p-6 mb-4 border-2 border-blue-200">
+                <div class="font-bold text-lg md:text-xl text-blue-800 mb-4 flex items-center gap-2"><i class="fas fa-question-circle text-blue-500"></i> ${q.q}</div>
+                <div class="grid gap-3">
+                    ${q.opts.map((opt, i) => `<div class="quiz-option bg-white p-3 md:p-4 rounded-xl shadow cursor-pointer border-2 border-blue-200 hover:border-blue-400 flex items-center gap-3" data-opt="${i}" style="color: ${['#3b82f6','#10b981','#f59e0b'][i%3]}"><span class="font-bold text-lg">${String.fromCharCode(65+i)})</span><span class="font-medium">${opt}</span></div>`).join('')}
+                </div>
+            </div>
+            <div class="flex justify-between items-center">
+                <button id="prevMCQ" class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-full font-bold transition disabled:opacity-50" ${currentMcqIndex === 0 ? 'disabled' : ''}><i class="fas fa-arrow-right ml-1"></i> السابق</button>
+                <button id="nextMCQ" class="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-6 py-2 rounded-full font-bold transition shadow-lg flex items-center gap-2">${currentMcqIndex < omanQuiz.length - 1 ? 'التالي <i class="fas fa-arrow-left"></i>' : 'إنهاء <i class="fas fa-flag-checkered"></i>'}</button>
+            </div>
+        `;
+        document.querySelectorAll('.quiz-option').forEach(el => {
+            el.addEventListener('click', function() {
+                if(this.classList.contains('correct') || this.classList.contains('wrong')) return;
+                const chosen = parseInt(this.dataset.opt);
+                if(chosen === q.ans) {
+                    this.classList.add('correct');
+                    mcqScore++;
+                    addStars(1, "إجابة صحيحة!");
+                    createSparkle(event.clientX, event.clientY);
+                } else {
+                    this.classList.add('wrong');
+                    document.querySelector(`.quiz-option[data-opt="${q.ans}"]`).classList.add('correct');
+                    showToast("❌ حاول مرة أخرى!", 'error');
+                }
+                setTimeout(() => {
+                    if(currentMcqIndex < omanQuiz.length - 1) { currentMcqIndex++; loadMCQ(); }
+                    else { showGameFinish("اختبار عُمان", mcqScore, omanQuiz.length); }
+                }, 1000);
+            });
+        });
+        document.getElementById('prevMCQ')?.addEventListener('click', () => { if(currentMcqIndex > 0) { currentMcqIndex--; loadMCQ(); } });
+        document.getElementById('nextMCQ')?.addEventListener('click', () => { if(currentMcqIndex < omanQuiz.length - 1) { currentMcqIndex++; loadMCQ(); } else { showGameFinish("اختبار عُمان", mcqScore, omanQuiz.length); } });
+    }
+    
+    let tfCurrent = 0, tfScore = 0;
+    function loadTrueFalse() {
+        const item = tfList[tfCurrent];
+        const area = document.getElementById('gameContentArea');
+        area.innerHTML = `
+            <div class="text-center mb-4"><span class="bg-green-100 text-green-800 px-4 py-1 rounded-full font-bold text-sm">سؤال ${tfCurrent + 1} من ${tfList.length}</span><div class="mt-2 text-green-600 font-bold">✅ صح: ${tfScore} | ❌ خطأ: ${tfCurrent - tfScore}</div></div>
+            <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-4 md:p-6 mb-6 border-2 border-green-200"><div class="font-bold text-lg md:text-xl text-green-800 text-center min-h-[60px] flex items-center justify-center">${item.text}</div></div>
+            <div class="flex gap-4 justify-center">
+                <button class="tf-btn true-btn bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-8 py-4 rounded-full text-3xl font-bold shadow-lg transition transform hover:scale-105" data-val="true">✅ صح</button>
+                <button class="tf-btn false-btn bg-gradient-to-r from-red-500 to-rose-500 hover:from-red-600 hover:to-rose-600 text-white px-8 py-4 rounded-full text-3xl font-bold shadow-lg transition transform hover:scale-105" data-val="false">❌ خطأ</button>
+            </div>
+        `;
+        document.querySelectorAll('.tf-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const chosen = this.dataset.val === 'true';
+                if(chosen === item.correct) { tfScore++; addStars(1, "إجابة صحيحة!"); createSparkle(event.clientX, event.clientY); showToast("⭐ أحسنت!", "success"); }
+                else { showToast("❌ حاول مرة أخرى!", "error"); }
+                tfCurrent++;
+                if(tfCurrent < tfList.length) { setTimeout(() => loadTrueFalse(), 800); }
+                else { showGameFinish("صح وخطأ", tfScore, tfList.length); }
+            });
+        });
+    }
+    
+    let mazeLevel = 0, mazePos = {x:0, y:0}, mazeMap = [], mazeSize = 7;
+    function generateSolvableMaze() {
+        const size = mazeSize;
+        const grid = Array(size).fill().map(() => Array(size).fill(1));
+        let x = 0, y = 0; grid[y][x] = 0;
+        while(x < size - 1 || y < size - 1) {
+            const moves = [];
+            if(x < size - 1) moves.push({dx:1, dy:0});
+            if(y < size - 1) moves.push({dx:0, dy:1});
+            if(x > 0 && Math.random() > 0.7) moves.push({dx:-1, dy:0});
+            if(y > 0 && Math.random() > 0.7) moves.push({dx:0, dy:-1});
+            const move = moves[Math.floor(Math.random() * moves.length)];
+            x += move.dx; y += move.dy; grid[y][x] = 0;
+        }
+        for(let i = 0; i < Math.floor(size * 1.5); i++) {
+            const rx = Math.floor(Math.random() * size), ry = Math.floor(Math.random() * size);
+            if(Math.abs(rx - x) + Math.abs(ry - y) < size) grid[ry][rx] = 0;
+        }
+        grid[0][0] = 0; grid[size-1][size-1] = 0;
+        return grid;
+    }
+    function loadMaze() { mazeLevel = 0; nextMaze(); }
+    function nextMaze() { mazeMap = generateSolvableMaze(); mazePos = {x: 0, y: 0}; renderMaze(); }
+    function renderMaze() {
+        const size = mazeSize;
+        let html = `<div class="text-center mb-4"><span class="bg-purple-100 text-purple-800 px-4 py-1 rounded-full font-bold">المتاهة ${mazeLevel + 1} من 10</span></div><div class="flex justify-center"><div class="maze-container"><div class="maze-grid" style="grid-template-columns: repeat(${size}, 42px)">`;
+        for(let y = 0; y < size; y++) {
+            for(let x = 0; x < size; x++) {
+                let cellClass = 'path', emoji = '';
+                if(mazeMap[y][x] === 1) { cellClass = 'wall'; emoji = '🧱'; }
+                else if(x === 0 && y === 0) { cellClass = 'start'; emoji = '🚩'; }
+                else if(x === size-1 && y === size-1) { cellClass = 'end'; emoji = '🏁'; }
+                if(mazePos.x === x && mazePos.y === y) { cellClass = 'player'; emoji = '🐪'; }
+                html += `<div class="maze-cell ${cellClass}" data-x="${x}" data-y="${y}">${emoji}</div>`;
+            }
+        }
+        html += `</div></div></div><div class="flex justify-center gap-3 mt-4"><button onclick="moveMaze(0,-1)" class="maze-btn">↑</button></div><div class="flex justify-center gap-3"><button onclick="moveMaze(-1,0)" class="maze-btn">←</button><button onclick="moveMaze(0,1)" class="maze-btn">↓</button><button onclick="moveMaze(1,0)" class="maze-btn">→</button></div><div class="text-center mt-4"><button onclick="resetMaze()" class="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-full font-bold transition"><i class="fas fa-redo"></i> إعادة البدء</button></div>`;
+        document.getElementById('gameContentArea').innerHTML = html;
+        document.onkeydown = function(e) {
+            if(currentSection !== 'games') return;
+            if(!document.getElementById('gameContentArea').querySelector('.maze-grid')) return;
+            switch(e.key) { case 'ArrowUp': moveMaze(0, -1); break; case 'ArrowDown': moveMaze(0, 1); break; case 'ArrowLeft': moveMaze(-1, 0); break; case 'ArrowRight': moveMaze(1, 0); break; }
+        };
+    }
+    function moveMaze(dx, dy) {
+        const newX = mazePos.x + dx, newY = mazePos.y + dy;
+        if(newX < 0 || newX >= mazeSize || newY < 0 || newY >= mazeSize) { showToast("⚠️ لا يمكن الخروج من الحدود!", "error"); return; }
+        if(mazeMap[newY][newX] === 1) { showToast("🧱 اصطدمت بالجدار!", "error"); const playerCell = document.querySelector('.maze-cell.player'); if(playerCell) { playerCell.classList.add('shake'); setTimeout(() => playerCell.classList.remove('shake'), 500); } return; }
+        mazePos = {x: newX, y: newY}; renderMaze();
+        if(newX === mazeSize - 1 && newY === mazeSize - 1) { createConfetti(); addStars(2, "🎉 أحسنت! اجتزت المتاهة!"); mazeLevel++; if(mazeLevel < 10) { setTimeout(() => { showToast("🔄 المتاهة التالية...", "success"); nextMaze(); }, 1500); } else { showGameFinish("المتاهات", 10, 10); } }
+    }
+    function resetMaze() { mazePos = {x: 0, y: 0}; renderMaze(); showToast("🔄 تم إعادة بدء المتاهة", "success"); }
+    
+    let puzzleCurrent = 0, puzzleBoard = [], puzzleSize = 3;
+    function loadPuzzle() { puzzleCurrent = 0; loadPuzzleLevel(); }
+    function loadPuzzleLevel() {
+        const tiles = []; for(let i = 1; i < puzzleSize * puzzleSize; i++) tiles.push(i); tiles.push(0);
+        puzzleBoard = shufflePuzzleBoard([...tiles]); renderPuzzle();
+    }
+    function shufflePuzzleBoard(board) {
+        for(let i = 0; i < 100; i++) {
+            const emptyIdx = board.indexOf(0), emptyRow = Math.floor(emptyIdx / puzzleSize), emptyCol = emptyIdx % puzzleSize;
+            const neighbors = [];
+            if(emptyRow > 0) neighbors.push(emptyIdx - puzzleSize);
+            if(emptyRow < puzzleSize - 1) neighbors.push(emptyIdx + puzzleSize);
+            if(emptyCol > 0) neighbors.push(emptyIdx - 1);
+            if(emptyCol < puzzleSize - 1) neighbors.push(emptyIdx + 1);
+            const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+            [board[emptyIdx], board[randomNeighbor]] = [board[randomNeighbor], board[emptyIdx]];
+        }
+        return board;
+    }
+    function renderPuzzle() {
+        let html = `<div class="text-center mb-4"><span class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full font-bold">اللغز ${puzzleCurrent + 1} من 10</span><div class="mt-2 text-amber-600 font-bold text-lg">${puzzleImages[puzzleCurrent]} ${["علم","مسجد","صحراء","جمل","نخلة","قلعة","بحر","رقصة","حلوى","جبال"][puzzleCurrent]}</div></div><div class="flex justify-center"><div class="puzzle-container"><div class="puzzle-grid" style="grid-template-columns: repeat(${puzzleSize}, 80px)">`;
+        for(let i = 0; i < puzzleBoard.length; i++) {
+            const val = puzzleBoard[i], isCorrect = (val === 0 && i === puzzleBoard.length - 1) || (val !== 0 && val === i + 1);
+            html += `<div class="puzzle-tile ${val === 0 ? 'empty' : ''} ${isCorrect && val !== 0 ? 'correct' : ''}" data-idx="${i}" ${val === 0 ? '' : 'draggable="true"'}>${val === 0 ? '' : puzzleImages[puzzleCurrent]}${val !== 0 ? val : ''}</div>`;
+        }
+        html += `</div></div></div><div class="text-center mt-4"><button onclick="shufflePuzzle()" class="bg-purple-500 hover:bg-purple-600 text-white px-5 py-2 rounded-full font-bold transition shadow"><i class="fas fa-random"></i> خلط جديد</button><button onclick="checkPuzzle()" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-full font-bold transition shadow ml-2"><i class="fas fa-check"></i> تحقق</button></div>`;
+        document.getElementById('gameContentArea').innerHTML = html;
+        document.querySelectorAll('.puzzle-tile:not(.empty)').forEach(tile => {
+            tile.addEventListener('click', function() {
+                const idx = parseInt(this.dataset.idx), emptyIdx = puzzleBoard.indexOf(0);
+                const row = Math.floor(idx / puzzleSize), col = idx % puzzleSize, emptyRow = Math.floor(emptyIdx / puzzleSize), emptyCol = emptyIdx % puzzleSize;
+                const isAdjacent = (Math.abs(row - emptyRow) + Math.abs(col - emptyCol)) === 1;
+                if(isAdjacent) {
+                    [puzzleBoard[idx], puzzleBoard[emptyIdx]] = [puzzleBoard[emptyIdx], puzzleBoard[idx]];
+                    renderPuzzle();
+                    if(isPuzzleSolved()) { createConfetti(); addStars(3, "🎉 أكملت لغز البازل!"); puzzleCurrent++; if(puzzleCurrent < 10) { setTimeout(() => { showToast("🔄 اللغز التالي...", "success"); loadPuzzleLevel(); }, 1500); } else { showGameFinish("البازل", 10, 10); } }
+                }
+            });
+        });
+    }
+    function isPuzzleSolved() { for(let i = 0; i < puzzleBoard.length - 1; i++) { if(puzzleBoard[i] !== i + 1) return false; } return puzzleBoard[puzzleBoard.length - 1] === 0; }
+    function shufflePuzzle() { loadPuzzleLevel(); showToast("🔄 تم خلط اللغز", "success"); }
+    function checkPuzzle() { if(isPuzzleSolved()) { showToast("🎉 أحسنت! اللغز مكتمل!", "success"); } else { showToast("⚠️ حاول مرة أخرى!", "error"); } }
+    
+    let matchLevel = 0, matchPairsMatched = 0, matchSelected = null, matchShuffledMeanings = [];
+    function loadMatching() { matchLevel = 0; startMatchingLevel(); }
+    function startMatchingLevel() {
+        const set = matchingSets[matchLevel];
+        matchShuffledMeanings = [...set.meanings].sort(() => Math.random() - 0.5);
+        matchPairsMatched = 0; matchSelected = null;
+        let html = `<div class="text-center mb-4"><span class="bg-teal-100 text-teal-800 px-4 py-1 rounded-full font-bold">المستوى ${matchLevel + 1} من 10</span></div><div class="grid md:grid-cols-2 gap-4"><div class="bg-blue-50 rounded-2xl p-4 border-2 border-blue-200"><h3 class="font-bold text-center text-blue-700 mb-3">📝 الكلمات</h3>${set.words.map((w, i) => `<div class="matching-card" data-type="word" data-val="${w}" data-idx="${i}"><span class="font-bold">${w}</span></div>`).join('')}</div><div class="bg-green-50 rounded-2xl p-4 border-2 border-green-200"><h3 class="font-bold text-center text-green-700 mb-3">💡 المعاني</h3>${matchShuffledMeanings.map(m => `<div class="matching-card" data-type="meaning" data-val="${m}"><span class="font-medium">${m}</span></div>`).join('')}</div></div>`;
+        document.getElementById('gameContentArea').innerHTML = html; attachMatchingEvents();
+    }
+    function attachMatchingEvents() {
+        document.querySelectorAll('.matching-card').forEach(el => {
+            el.addEventListener('click', function() {
+                if(this.classList.contains('matched')) return;
+                if(matchSelected === null) { matchSelected = this; this.classList.add('selected'); }
+                else {
+                    if(this === matchSelected) { this.classList.remove('selected'); matchSelected = null; return; }
+                    const first = matchSelected, second = this, setData = matchingSets[matchLevel];
+                    let isMatch = false;
+                    if(first.dataset.type === 'word' && second.dataset.type === 'meaning') { const correctMeaning = setData.meanings[parseInt(first.dataset.idx)]; isMatch = (correctMeaning === second.dataset.val); }
+                    else if(first.dataset.type === 'meaning' && second.dataset.type === 'word') { const wordIdx = setData.meanings.indexOf(first.dataset.val); isMatch = (wordIdx === parseInt(second.dataset.idx)); }
+                    if(isMatch) {
+                        first.classList.add('matched'); second.classList.add('matched'); matchPairsMatched++; addStars(1, "مطابقة صحيحة!"); createSparkle(event.clientX, event.clientY);
+                        if(matchPairsMatched === 4) { createConfetti(); addStars(3, "🎉 أكملت المستوى!"); matchLevel++; if(matchLevel < 10) { setTimeout(() => { showToast("🔄 المستوى التالي...", "success"); startMatchingLevel(); }, 1500); } else { showGameFinish("المطابقة", 10, 10); } }
+                    } else { showToast("❌ غير متطابقة، حاول مرة أخرى!", "error"); setTimeout(() => { first.classList.remove('selected'); matchSelected = null; }, 800); return; }
+                    first.classList.remove('selected'); matchSelected = null;
+                }
+            });
+        });
+    }
+    
+    function showGameFinish(gameName, score, total) {
+        const area = document.getElementById('gameContentArea'), percentage = Math.round((score / total) * 100);
+        area.innerHTML = `<div class="text-center py-6"><div class="text-6xl mb-4 animate-bounce">🏆</div><h3 class="text-2xl font-black text-amber-700 mb-2">🎉 أكملت ${gameName}!</h3><div class="text-lg font-bold text-gray-700 mb-4">نتيجتك: <span class="text-3xl text-green-600">${score}</span> / ${total} <span class="text-amber-500">(${percentage}%)</span></div>${percentage >= 80 ? '<div class="text-green-600 font-bold text-lg mb-4">⭐ أداء ممتاز! استمر في التألق!</div>' : percentage >= 50 ? '<div class="text-amber-600 font-bold mb-4">👍 جيد! يمكنك التحسن أكثر!</div>' : '<div class="text-blue-600 font-bold mb-4">💪 حاول مرة أخرى للوصول لأفضل نتيجة!</div>'}<button onclick="location.reload()" class="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-8 py-3 rounded-full font-bold text-lg shadow-lg transition transform hover:scale-105"><i class="fas fa-home"></i> العودة للرئيسية</button></div>`;
+        addStars(5, `إنجاز رائع في ${gameName}!`); createConfetti();
+    }
+    
+    let painting = false, ctx, canvas, currentColor = '#FF6B35';
+    function initCanvas() {
+        canvas = document.getElementById('digitalCanvas'); if(!canvas) return;
+        ctx = canvas.getContext('2d');
+        function resizeCanvas() { const rect = canvas.getBoundingClientRect(); canvas.width = rect.width; canvas.height = rect.height; ctx.fillStyle = 'white'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+        resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+        function getPos(e) { const rect = canvas.getBoundingClientRect(); const scaleX = canvas.width / rect.width; const scaleY = canvas.height / rect.height; return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY }; }
+        canvas.addEventListener('mousedown', (e) => { painting = true; const pos = getPos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); });
+        canvas.addEventListener('mouseup', () => { painting = false; ctx.beginPath(); });
+        canvas.addEventListener('mousemove', (e) => { if(!painting) return; const pos = getPos(e); ctx.strokeStyle = currentColor; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineTo(pos.x, pos.y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); });
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); painting = true; const pos = getPos(e.touches[0]); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); });
+        canvas.addEventListener('touchend', () => { painting = false; ctx.beginPath(); });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if(!painting) return; const pos = getPos(e.touches[0]); ctx.strokeStyle = currentColor; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineTo(pos.x, pos.y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); });
+    }
+    function setColor(color, btn) { currentColor = color; document.getElementById('paintColor').value = color; document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); showToast(`🎨 تم اختيار اللون`, "success"); }
+    function clearCanvas() { if(!ctx) return; ctx.fillStyle = 'white'; ctx.fillRect(0, 0, canvas.width, canvas.height); showToast("🧽 تم مسح اللوحة", "success"); }
+    function saveCanvas() { if(!canvas) return; const link = document.createElement('a'); link.download = 'لوحة-تلوين-' + new Date().toISOString().slice(0,10) + '.png'; link.href = canvas.toDataURL('image/png'); link.click(); showToast("💾 تم حفظ اللوحة!", "success"); addStars(1, "حفظت لوحتك الفنية!"); }
+    function loadColoringPDFs() { const div = document.getElementById('coloringPdfList'); div.innerHTML = coloringPdfs.map((id, idx) => `<a href='https://drive.google.com/file/d/${id}/view' target="_blank" class="bg-gradient-to-br from-pink-100 to-rose-100 p-3 rounded-xl text-center block hover:scale-105 transition shadow border-2 border-pink-200 hover:border-pink-400"><div class="text-3xl mb-1">${['🎨','🖍️','🌈','🦋','🌸','🎀'][idx]}</div><div class="font-bold text-sm text-pink-700">صفحة ${idx+1}</div><div class="text-xs text-gray-500 mt-1">اضغط للطباعة</div></a>`).join(''); }
+    
+    let provIndex = 0, provScore = 0;
+    function loadProverbsGame() { provIndex = 0; provScore = 0; renderProverb(); }
+    function renderProverb() {
+        const p = proverbs20[provIndex], area = document.getElementById('proverbGameArea');
+        area.innerHTML = `<div class="text-center mb-4"><span class="bg-green-100 text-green-800 px-4 py-1 rounded-full font-bold">مثل ${provIndex + 1} من 20</span><div class="mt-2 text-green-600 font-bold">⭐ نتيجتك: ${provScore}</div></div><div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-4 md:p-6 mb-4 border-2 border-amber-200"><div class="font-bold text-lg md:text-xl text-amber-800 mb-4 text-center italic" style="font-family: 'Tajawal', serif">"${p.proverb}"</div><div class="font-medium text-center text-gray-700 mb-4">ما معناه؟</div><div class="grid gap-3">${p.options.map((opt, i) => `<div class="proverb-option bg-white p-3 rounded-xl shadow cursor-pointer border-2 border-amber-200 hover:border-amber-400" data-opt="${i}" style="color: ${['#22c55e','#3b82f6','#f59e0b'][i%3]}"><span class="font-bold">${String.fromCharCode(65+i)})</span> ${opt}</div>`).join('')}</div></div>`;
+        document.querySelectorAll('.proverb-option').forEach(el => {
+            el.addEventListener('click', function() {
+                if(this.classList.contains('correct') || this.classList.contains('wrong')) return;
+                const chosen = parseInt(this.dataset.opt);
+                if(chosen === p.ans) { provScore++; addStars(1, "مثل صحيح!"); this.classList.add('correct'); createSparkle(event.clientX, event.clientY); showToast("⭐ أحسنت!", "success"); }
+                else { this.classList.add('wrong'); document.querySelector(`.proverb-option[data-opt="${p.ans}"]`).classList.add('correct'); showToast("❌ المعنى الصحيح هو الخيار الأخضر", "error"); }
+                setTimeout(() => { provIndex++; if(provIndex < 20) { renderProverb(); } else { area.innerHTML = `<div class="text-center py-8"><div class="text-6xl mb-4 animate-bounce">🎉</div><h3 class="text-2xl font-black text-green-700 mb-2">ممتاز! أكملت كل الأمثال!</h3><div class="text-lg font-bold text-gray-700">نتيجتك: <span class="text-3xl text-green-600">${provScore}</span> / 20</div><div class="mt-4 text-amber-600 font-medium">🌟 استمر في تعلم حكمة الأجداد!</div></div>`; addStars(5, "إنجاز في الأمثال!"); createConfetti(); } }, 1200);
+            });
+        });
+    }
+    
+    function generateCertificate(action) {
+        const studentName = document.getElementById('certStudentName').value.trim();
+        if(!studentName) { showToast("⚠️ يرجى إدخال اسم الطالب أولاً!", "error"); return; }
+        const teacherName = document.getElementById('certTeacherName').value.trim() || "أ. حليمة الريسي";
+        const templateId = document.getElementById('certTemplateSelect').value;
+        const template = certTemplates[templateId];
+        const dateStr = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+        const supervisionText = "تحت إشراف: أ. حليمة الريسي – معلمة أول لغة إنجليزية";
+        const certHTML = `<div id="certificatePrintArea" class="certificate-card w-full max-w-2xl mx-auto text-center relative no-print" style="border: 12px double #d4af37; background: linear-gradient(145deg, #fff9e6, #ffecb3);"><div class="certificate-corner tl">⭐</div><div class="certificate-corner tr">✨</div><div class="certificate-corner bl">🌟</div><div class="certificate-corner br">⭐</div><div class="text-3xl md:text-4xl font-black text-amber-700 mb-2">🏫 مدرسة الابتكار</div><div class="text-2xl md:text-3xl font-black text-amber-800 mb-4">${template.title}</div><div class="text-lg md:text-xl mt-4 text-gray-700">يُمنح الطالب/ة</div><div class="text-2xl md:text-3xl font-black text-orange-600 my-3 border-b-4 border-dashed border-amber-400 pb-2 inline-block min-w-[200px]">${studentName}</div><div class="text-lg mt-3 text-gray-700">${template.reason}</div><div class="mt-4 text-base md:text-lg text-gray-800 leading-relaxed">${template.message}</div><div class="mt-6 pt-4 border-t-2 border-dashed border-amber-300 flex flex-col md:flex-row justify-between items-center gap-4"><div class="text-right"><div class="font-bold text-gray-700">📅 التاريخ:</div><div class="font-medium">${dateStr}</div></div><div class="text-left"><div class="font-bold text-gray-700">🧑‍🏫 المعلم/ة:</div><div class="font-medium">${teacherName}</div><div class="text-sm text-amber-700 mt-1 font-medium">${supervisionText}</div></div></div><div class="mt-4 text-sm text-gray-600 italic">نتمنى لك مزيداً من التقدم والنجاح 🌟</div></div>`;
+        document.getElementById('certificatePreview').innerHTML = certHTML;
+        document.getElementById('certificatePreview').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast("🎉 تم إنشاء الشهادة!", "success"); addStars(2, "حصلت على شهادة!");
+        if(action === 'print' || action === 'save') { setTimeout(() => { if(action === 'print') { window.print(); showToast("🖨️ جاري الطباعة...", "success"); } else if(action === 'save') { showToast("💡 للحفظ كـ PDF: اختر 'حفظ كـ ملف PDF' في نافذة الطباعة", "success"); setTimeout(() => window.print(), 500); } }, 800); }
+    }
+    
+    // ======================= 🚀 تهيئة المحتوى الرئيسي =======================
+    function initMainContent() {
+        createBubbles();
+        createFloatingEmojis();
+        loadVideos();
+        loadColoringPDFs();
+        initCanvas();
+        loadProverbsGame();
+        updateStarsUI();
+        showSection('videos');
+        
+        document.addEventListener('click', function(e) {
+            if(e.target.closest('.quiz-option, .proverb-option, .matching-card, .puzzle-tile, .color-btn, .nav-tab, .btn, .action-btn')) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+        document.getElementById('digitalCanvas')?.addEventListener('dragstart', e => e.preventDefault());
+        console.log("🎒✨ حقيبة الاحتياط التفاعلية - جاهزة للاستخدام!");
+        console.log("👩‍🏫 إعداد: أ. حليمة الريسي - مدرسة الابتكار");
+    }
+    
+    // ======================= 🌐 دوال عامة للنوافذ =======================
+    window.showSection = showSection;
+    window.closeInlinePlayer = closeInlinePlayer;
+    window.loadGame = loadGame;
+    window.moveMaze = moveMaze;
+    window.resetMaze = resetMaze;
+    window.shufflePuzzle = shufflePuzzle;
+    window.checkPuzzle = checkPuzzle;
+    window.setColor = setColor;
+    window.clearCanvas = clearCanvas;
+    window.saveCanvas = saveCanvas;
+    window.generateCertificate = generateCertificate;
+    window.logout = logout;
+    
+    // ======================= 🔄 تهيئة الصفحة =======================
+    document.addEventListener('DOMContentLoaded', function() {
+        createLoginBubbles();
+        createLoginFloatingEmojis();
+    });
+</script>
+</body>
+</html>
